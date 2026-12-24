@@ -1,0 +1,55 @@
+name: Проверка безопасности
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  codeguard:
+    name: codeguard
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Код из запроса на слияние
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Комплекс берётся из main, а не из запроса: иначе автор изменения
+      # мог бы вместе с уязвимостью подменить и саму проверку.
+      - name: Комплекс из основной ветки
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .trusted
+          persist-credentials: false
+
+      - name: Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Сборка комплекса
+        run: |
+          (cd .trusted/tools/codeguard && go build -o "$RUNNER_TEMP/codeguard" .)
+          rm -rf .trusted
+
+      - name: Проверка изменений
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          "$RUNNER_TEMP/codeguard" scan --data "$RUNNER_TEMP/data" --base "$BASE_SHA" \
+            --json "$RUNNER_TEMP/report.json" --github .
+
+      - name: Сохранение отчёта
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report
+          path: ${{ runner.temp }}/report.json
+          if-no-files-found: ignore

@@ -1,0 +1,7 @@
+{{define "body"}}<h1>Требования</h1>
+<p>Комплекс сам проверяет 15 требований спецификации на работающем коде. Проверка занимает до минуты: замер времени повторяется 20 раз на проекте в 100 000 строк.</p>
+{{if can "контрольные замеры" .User.Role}}<form method="post" action="/requirements"><button>{{if .D.Checks}}Проверить заново{{else}}Проверить все требования{{end}}</button></form>{{end}}
+{{if .D.Checks}}<section class="verdict {{if eq .D.OK (len .D.Checks)}}ok{{else}}bad{{end}}"><h2>Выполнено {{.D.OK}} из {{len .D.Checks}}</h2><p>Проверено {{dt .D.At}}.</p></section>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Требование</th><th>Критерий приёмки</th><th>Результат</th><th></th></tr></thead><tbody>
+{{range .D.Checks}}<tr><td class="num"><b>{{.ID}}</b></td><td>{{.Text}}<br><small>{{.Method}}</small></td><td>{{.Criterion}}</td><td>{{.Result}}</td><td><span class="tag {{if .OK}}ok{{else}}bad{{end}}">{{if .OK}}выполнено{{else}}не выполнено{{end}}</span></td></tr>{{end}}
+</tbody></table></div>{{end}}{{end}}

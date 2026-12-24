@@ -1,0 +1,5 @@
+data/
+/tools/codeguard/codeguard
+/tools/codeguard/bin/
+/tools/codeguard/demo-repo/
+.DS_Store

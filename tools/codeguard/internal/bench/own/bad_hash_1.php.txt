@@ -1,0 +1,5 @@
+<?php
+function register(PDO $db, string $login, string $password): void {
+    $st = $db->prepare('INSERT INTO users(login, pass) VALUES (?, ?)');
+    $st->execute([$login, md5($password)]);
+}

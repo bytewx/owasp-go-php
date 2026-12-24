@@ -1,0 +1,13 @@
+package main
+
+import (
+	"net/http"
+	"os"
+	"strconv"
+)
+
+func handler(r *http.Request) {
+	id := r.FormValue("id")
+	num, _ := strconv.Atoi(id)
+	os.Open("/tmp/file" + strconv.Itoa(num))
+}

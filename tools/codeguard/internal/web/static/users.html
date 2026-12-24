@@ -1,0 +1,9 @@
+{{define "body"}}{{$me := .User.Login}}<h1>Пользователи</h1>
+<div class="scroll"><table><thead><tr><th>Логин</th><th>Роль</th><th></th></tr></thead><tbody>
+{{range .D}}<tr><td>{{.Login}}</td><td>{{role .Role}}</td><td>{{if ne .Login $me}}<form method="post" action="/users/delete"><input type="hidden" name="login" value="{{.Login}}"><button class="link">Удалить</button></form>{{end}}</td></tr>{{end}}
+</tbody></table></div>
+<form method="post" action="/users" class="panel stack narrow"><h2>Добавить или изменить</h2>
+<label>Логин <input name="login" required></label>
+<label>Роль <select name="role"><option value="developer">Разработчик</option><option value="security">Специалист по ИБ</option><option value="admin">Администратор</option></select></label>
+<label>Новый пароль, от 8 символов <input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+<button>Сохранить</button></form>{{end}}

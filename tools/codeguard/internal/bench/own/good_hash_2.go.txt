@@ -1,0 +1,13 @@
+package main
+
+import (
+	"crypto/rand"
+	"crypto/sha256"
+	"golang.org/x/crypto/pbkdf2"
+)
+
+func derive(password string) []byte {
+	salt := make([]byte, 16)
+	rand.Read(salt)
+	return pbkdf2.Key([]byte(password), salt, 600000, 32, sha256.New)
+}

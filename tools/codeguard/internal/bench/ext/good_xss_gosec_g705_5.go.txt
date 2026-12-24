@@ -1,0 +1,12 @@
+package main
+
+import (
+	"net/http"
+	"strconv"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	id := r.FormValue("id")
+	num, _ := strconv.Atoi(id)
+	w.Write([]byte(strconv.Itoa(num)))
+}

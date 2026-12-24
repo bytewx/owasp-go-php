@@ -1,0 +1,11 @@
+{{define "body"}}<div class="login">
+<h1>Проверка кода Go и PHP</h1>
+<p class="muted">Комплекс находит уязвимости по стандартам OWASP до слияния кода.</p>
+{{with .D}}<p class="alert" role="alert">{{.}}</p>{{end}}
+<form method="post" action="/login" class="stack">
+<label>Логин <input name="login" autocomplete="username" required autofocus></label>
+<label>Пароль <input name="password" type="password" autocomplete="current-password" required></label>
+<button>Войти</button>
+</form>
+<p class="muted">Пароли показаны в окне терминала при первом запуске.</p>
+</div>{{end}}

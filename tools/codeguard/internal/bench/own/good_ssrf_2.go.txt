@@ -1,0 +1,10 @@
+package main
+
+import (
+	"net/http"
+	"net/url"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	http.Get("https://api.example.com/search?q=" + url.QueryEscape(r.FormValue("q")))
+}

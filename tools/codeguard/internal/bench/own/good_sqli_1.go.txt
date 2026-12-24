@@ -1,0 +1,14 @@
+package main
+
+import (
+	"database/sql"
+	"net/http"
+)
+
+func list(db *sql.DB, r *http.Request) {
+	order := "name"
+	if r.FormValue("sort") == "date" {
+		order = "created_at"
+	}
+	db.Query("SELECT id FROM goods ORDER BY " + order)
+}

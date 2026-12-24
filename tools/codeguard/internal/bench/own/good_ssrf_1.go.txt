@@ -1,0 +1,17 @@
+package main
+
+import (
+	"net/http"
+	"net/url"
+)
+
+var hosts = map[string]bool{"api.example.com": true}
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	u, err := url.Parse(r.URL.Query().Get("url"))
+	if err != nil || !hosts[u.Hostname()] {
+		http.Error(w, "узел не разрешён", 400)
+		return
+	}
+	http.Get(u.String())
+}

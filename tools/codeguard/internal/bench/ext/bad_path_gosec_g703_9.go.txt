@@ -1,0 +1,12 @@
+package main
+
+import (
+	"os"
+	"path/filepath"
+)
+
+func main() {
+	filename := os.Getenv("FILE")
+	filename, _ = filepath.Abs(filename)
+	os.ReadFile(filename)
+}

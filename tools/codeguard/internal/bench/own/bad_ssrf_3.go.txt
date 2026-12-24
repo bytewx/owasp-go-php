@@ -1,0 +1,14 @@
+package main
+
+import (
+	"net"
+	"net/http"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	addr := r.URL.Query().Get("addr")
+	c, err := net.Dial("tcp", addr)
+	if err == nil {
+		c.Close()
+	}
+}

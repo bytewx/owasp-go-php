@@ -1,0 +1,13 @@
+package main
+
+import (
+	"net/http"
+	"os/exec"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	domain := r.FormValue("domain")
+	cmd := exec.Command("/bin/bash", "-c", "whois "+domain)
+	out, _ := cmd.CombinedOutput()
+	_ = out
+}

@@ -1,0 +1,13 @@
+package main
+
+import (
+	"net/http"
+	"os"
+	"path/filepath"
+)
+
+func cleanHandler(r *http.Request) {
+	raw := r.URL.Query().Get("file")
+	cleaned := filepath.Clean(raw)
+	os.Open(cleaned)
+}

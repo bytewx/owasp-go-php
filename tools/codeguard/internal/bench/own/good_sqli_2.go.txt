@@ -1,0 +1,16 @@
+package main
+
+import (
+	"database/sql"
+	"net/http"
+	"strconv"
+)
+
+func item(db *sql.DB, w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.Atoi(r.FormValue("id"))
+	if err != nil {
+		http.Error(w, "нужно число", 400)
+		return
+	}
+	db.QueryRow("SELECT name FROM goods WHERE id = " + strconv.Itoa(id))
+}

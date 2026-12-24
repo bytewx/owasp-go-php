@@ -1,0 +1,15 @@
+package main
+
+import (
+	"crypto/sha1"
+	"fmt"
+	"net/http"
+)
+
+var user struct{ Hash string }
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	h := sha1.New()
+	h.Write([]byte(r.FormValue("password")))
+	user.Hash = fmt.Sprintf("%x", h.Sum(nil))
+}

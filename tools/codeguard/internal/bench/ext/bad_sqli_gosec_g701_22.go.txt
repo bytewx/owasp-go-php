@@ -1,0 +1,17 @@
+package main
+
+import (
+	"database/sql"
+	"net/http"
+)
+
+func processInput(input string) string {
+	result := input
+	return result
+}
+
+func handler(db *sql.DB, r *http.Request) {
+	data := r.FormValue("data")
+	processed := processInput(data)
+	db.Query("DELETE FROM logs WHERE data = '" + processed + "'")
+}

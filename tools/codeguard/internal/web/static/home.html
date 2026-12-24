@@ -1,0 +1,30 @@
+{{define "body"}}{{$role := .User.Role}}
+{{if can "запуск проверки" $role}}<h1>Новая проверка</h1>
+<div class="cols">
+<form method="post" action="/scan" class="panel stack">
+<h2>Учебный проект</h2>
+<input type="hidden" name="kind" value="demo">
+{{range $i, $p := .D.Demo}}<label class="choice"><input type="radio" name="demo" value="{{.ID}}" {{if eq $i 0}}checked{{end}}><span><b>{{.Title}}</b><small>{{.Note}}</small></span></label>{{end}}
+<button>Проверить</button>
+</form>
+<div class="stack">
+<form method="post" action="/scan" class="panel stack">
+<h2>Фрагмент кода</h2>
+<input type="hidden" name="kind" value="code">
+<div class="row"><label class="choice"><input type="radio" name="lang" value="go" checked>Go</label><label class="choice"><input type="radio" name="lang" value="php">PHP</label></div>
+<textarea name="code" rows="8" spellcheck="false" aria-label="Код" required></textarea>
+<button>Проверить</button>
+</form>
+<form method="post" action="/scan" enctype="multipart/form-data" class="panel stack">
+<h2>Свой проект в ZIP</h2>
+<input type="hidden" name="kind" value="zip">
+<label>Архив до 20 МБ <input type="file" name="archive" accept=".zip" required></label>
+<button>Проверить</button>
+</form>
+</div>
+</div>{{end}}
+<h1>История проверок</h1>
+{{if .D.Scans}}<div class="scroll"><table>
+<thead><tr><th>№</th><th>Проект</th><th>Автор изменения</th><th>Время</th><th>Найдено</th><th>Решение</th></tr></thead>
+<tbody>{{range .D.Scans}}<tr><td><a href="/scan/{{.ID}}">{{.ID}}</a></td><td><a href="/scan/{{.ID}}">{{.Project}}</a></td><td>{{.Author}}</td><td>{{dt .Time}}</td><td class="num">{{len .Result.Findings}}</td><td><span class="tag {{if .Decision.Passed}}ok{{else}}bad{{end}}">{{.Decision.Status}}</span></td></tr>{{end}}</tbody>
+</table></div>{{else}}<p class="muted">Проверок пока нет.</p>{{end}}{{end}}

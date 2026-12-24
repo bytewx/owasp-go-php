@@ -1,0 +1,25 @@
+package main
+
+import (
+	"database/sql"
+	"net/http"
+)
+
+type QueryBuilder struct {
+	Filter string
+}
+
+func handler(db *sql.DB, r *http.Request) {
+	qb := &QueryBuilder{}
+	setFilter(qb, r)
+	executeQueryBuilder(db, qb)
+}
+
+func setFilter(qb *QueryBuilder, r *http.Request) {
+	qb.Filter = r.FormValue("filter")
+}
+
+func executeQueryBuilder(db *sql.DB, qb *QueryBuilder) {
+	query := "SELECT * FROM users WHERE " + qb.Filter
+	db.Query(query)
+}

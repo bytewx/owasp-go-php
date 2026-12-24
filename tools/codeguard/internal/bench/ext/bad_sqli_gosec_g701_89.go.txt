@@ -1,0 +1,12 @@
+package main
+
+import (
+	"database/sql"
+	"net/http"
+)
+
+func handler(db *sql.DB, r *http.Request) {
+	filters := []string{r.FormValue("filter")}
+	query := "SELECT * FROM users WHERE status = '" + filters[0] + "'"
+	db.Query(query)
+}

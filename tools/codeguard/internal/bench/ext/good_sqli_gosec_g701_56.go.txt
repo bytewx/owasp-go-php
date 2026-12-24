@@ -1,0 +1,8 @@
+package main
+
+import "database/sql"
+
+func handler(db *sql.DB) {
+	const userID = "safe123"
+	db.Query("SELECT * FROM users WHERE id = " + userID)
+}

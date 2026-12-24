@@ -1,0 +1,27 @@
+package main
+
+import (
+	"database/sql"
+	"net/http"
+)
+
+type query struct {
+	text  string
+	label string
+}
+
+func newQuery(text, label string) *query {
+	return &query{text: text, label: label}
+}
+
+func run(db *sql.DB, q string) {
+	db.Query(q)
+}
+
+func Health(db *sql.DB) {
+	run(db, newQuery("SELECT 1", "health").text)
+}
+
+func Search(db *sql.DB, r *http.Request) {
+	run(db, newQuery("SELECT name FROM users", r.FormValue("label")).text)
+}

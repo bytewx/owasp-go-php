@@ -1,0 +1,11 @@
+package main
+
+import (
+	"fmt"
+	"html"
+	"net/http"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	fmt.Fprintf(w, "<p>Поиск: %s</p>", html.EscapeString(r.URL.Query().Get("q")))
+}

@@ -1,0 +1,10 @@
+package main
+
+import (
+	"net/http"
+)
+
+func safeRequest() {
+	// Safe - hardcoded URL
+	http.Get("https://api.example.com/data")
+}

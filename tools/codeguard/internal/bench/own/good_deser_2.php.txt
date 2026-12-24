@@ -1,0 +1,2 @@
+<?php
+$data = unserialize($_POST['data'], ['allowed_classes' => false]);

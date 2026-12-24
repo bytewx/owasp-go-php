@@ -1,0 +1,12 @@
+package main
+
+import (
+	"database/sql"
+	"net/http"
+)
+
+func preparedStatement(db *sql.DB, r *http.Request) {
+	// Safe - using prepared statement
+	name := r.URL.Query().Get("name")
+	db.Query("SELECT * FROM users WHERE name = ?", name)
+}

@@ -1,0 +1,37 @@
+package main
+
+import (
+	"database/sql"
+	"net/http"
+)
+
+type Cfg struct {
+	Host string
+}
+
+type Repo struct {
+	cfg Cfg
+}
+
+func NewRepo(cfg Cfg) *Repo {
+	return &Repo{cfg: cfg}
+}
+
+type Svc struct {
+	repo *Repo
+	cfg  Cfg
+}
+
+func NewSvc(cfg Cfg) *Svc {
+	return &Svc{
+		repo: NewRepo(cfg),
+		cfg:  cfg,
+	}
+}
+
+func handler(db *sql.DB, _ *http.Request) {
+	cfg := Cfg{Host: "localhost"}
+	svc := NewSvc(cfg)
+	query := "SELECT * FROM t WHERE host = '" + svc.cfg.Host + "'"
+	db.Query(query)
+}

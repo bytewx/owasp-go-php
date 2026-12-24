@@ -1,0 +1,15 @@
+package main
+
+import (
+	"net/http"
+	"os"
+	"path/filepath"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	name := r.URL.Query().Get("name")
+	f, err := os.Create(filepath.Join("uploads", name))
+	if err == nil {
+		f.Close()
+	}
+}

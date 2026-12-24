@@ -1,0 +1,11 @@
+package main
+
+import (
+	"net/http"
+	"strconv"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	page, _ := strconv.Atoi(r.FormValue("page"))
+	w.Write([]byte("<p>Страница " + strconv.Itoa(page) + "</p>"))
+}

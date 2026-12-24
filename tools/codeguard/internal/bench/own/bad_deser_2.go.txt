@@ -1,0 +1,18 @@
+package main
+
+import (
+	"bytes"
+	"encoding/base64"
+	"encoding/gob"
+	"net/http"
+)
+
+type State struct{ Step int }
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	c, _ := r.Cookie("state")
+	raw, _ := base64.StdEncoding.DecodeString(c.Value)
+	dec := gob.NewDecoder(bytes.NewReader(raw))
+	var s State
+	dec.Decode(&s)
+}

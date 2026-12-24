@@ -1,0 +1,17 @@
+package main
+
+import (
+	"net/http"
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	p := filepath.Join("/srv/files", r.URL.Query().Get("f"))
+	if !strings.HasPrefix(p, "/srv/files/") {
+		http.Error(w, "нельзя", 400)
+		return
+	}
+	os.ReadFile(p)
+}

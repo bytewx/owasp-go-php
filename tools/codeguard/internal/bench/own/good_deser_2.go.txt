@@ -1,0 +1,16 @@
+package main
+
+import (
+	"encoding/gob"
+	"os"
+)
+
+func loadCache() (m map[string]int, err error) {
+	f, err := os.Open("cache.gob")
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	err = gob.NewDecoder(f).Decode(&m)
+	return
+}

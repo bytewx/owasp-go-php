@@ -1,0 +1,12 @@
+package main
+
+import (
+	"net/http"
+	"os/exec"
+)
+
+func handler(r *http.Request) {
+	filename := r.URL.Query().Get("file")
+	cmd := exec.Command("cat", filename)
+	cmd.Run()
+}

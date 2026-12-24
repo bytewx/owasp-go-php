@@ -1,0 +1,24 @@
+package main
+
+import (
+	"database/sql"
+	"log"
+	"net/http"
+)
+
+type part struct {
+	text string
+}
+
+func newPart(parts ...string) *part {
+	return &part{text: parts[0]}
+}
+
+func List(db *sql.DB) {
+	p := newPart("SELECT name FROM users")
+	db.Query(p.text)
+}
+
+func Echo(r *http.Request) {
+	log.Println(newPart(r.FormValue("q")).text)
+}

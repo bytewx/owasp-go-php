@@ -1,0 +1,8 @@
+{{define "body"}}{{$u := .User}}<h1>Исключения</h1>
+<p class="muted">Исключение действует 30 календарных дней. Его утверждает специалист по ИБ, который не является автором изменения.</p>
+{{if .D}}<div class="scroll"><table>
+<thead><tr><th>№</th><th>Уязвимость</th><th>Причина</th><th>Автор</th><th>Состояние</th><th>Решение</th></tr></thead>
+<tbody>{{range .D}}<tr><td>{{.ID}}</td><td><b>{{.Title}}</b><br>{{.Project}}, <code>{{.Where}}</code></td><td>{{.Reason}}</td><td>{{.Author}}</td>
+<td>{{$st := .State now}}<span class="tag {{if eq $st "утверждено"}}ok{{else if eq $st "запрошено"}}wait{{else}}bad{{end}}">{{$st}}</span></td>
+<td>{{if eq .Status "запрошено"}}{{if can "решение по исключению" $u.Role}}<form method="post" action="/exceptions/{{.ID}}" class="row"><button name="decision" value="approve">Утвердить</button><button name="decision" value="reject" class="second">Отклонить</button></form>{{else}}Ждёт специалиста по ИБ{{end}}{{else}}{{.DecidedBy}}, {{day .DecidedAt}}{{if eq .Status "утверждено"}}<br>действует по {{day .LastDay}}{{end}}{{end}}</td></tr>{{end}}</tbody>
+</table></div>{{else}}<p>Запросов нет. Разработчик отправляет запрос со страницы проверки.</p>{{end}}{{end}}

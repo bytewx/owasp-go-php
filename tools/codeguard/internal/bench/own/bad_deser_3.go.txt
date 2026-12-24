@@ -1,0 +1,17 @@
+package main
+
+import (
+	"encoding/gob"
+	"io"
+	"net/http"
+)
+
+func load(src io.Reader) (m map[string]string, err error) {
+	err = gob.NewDecoder(src).Decode(&m)
+	return
+}
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	m, _ := load(r.Body)
+	_ = m
+}

@@ -1,0 +1,5 @@
+<?php
+$feeds = ['news' => 'https://news.example.com/rss', 'blog' => 'https://blog.example.com/rss'];
+$key = $_GET['feed'] ?? 'news';
+$ch = curl_init($feeds[$key] ?? $feeds['news']);
+curl_exec($ch);

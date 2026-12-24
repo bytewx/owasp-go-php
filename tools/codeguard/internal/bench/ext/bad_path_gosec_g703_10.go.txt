@@ -1,0 +1,15 @@
+package main
+
+import (
+	"net/http"
+	"os"
+	"path/filepath"
+)
+
+func relHandler(r *http.Request) {
+	rel, err := filepath.Rel("/srv/files", r.URL.Query().Get("file"))
+	if err != nil {
+		return
+	}
+	os.Open(filepath.Join("/srv/files", rel))
+}

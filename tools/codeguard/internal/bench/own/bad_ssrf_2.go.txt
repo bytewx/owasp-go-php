@@ -1,0 +1,11 @@
+package main
+
+import (
+	"net/http"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	target := "http://" + r.FormValue("host") + "/status"
+	req, _ := http.NewRequest("GET", target, nil)
+	http.DefaultClient.Do(req)
+}

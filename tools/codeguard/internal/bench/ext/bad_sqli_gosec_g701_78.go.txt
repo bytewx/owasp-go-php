@@ -1,0 +1,17 @@
+package main
+
+import (
+	"database/sql"
+	"net/http"
+)
+
+func handler(db *sql.DB, r *http.Request) {
+	userInput := r.FormValue("id")
+
+	queryFunc := func(db *sql.DB) {
+		query := "SELECT * FROM users WHERE id = '" + userInput + "'"
+		db.Query(query)
+	}
+
+	queryFunc(db)
+}

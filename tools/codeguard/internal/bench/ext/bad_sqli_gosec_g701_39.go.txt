@@ -1,0 +1,24 @@
+package main
+
+import (
+	"database/sql"
+	"net/http"
+)
+
+func accumulateData(base string, count int) string {
+	result := base
+	for i := 0; i < count; i++ {
+		if i%2 == 0 {
+			result = result + "_even"
+		} else {
+			result = result + "_odd"
+		}
+	}
+	return result
+}
+
+func handler(db *sql.DB, r *http.Request) {
+	userInput := r.FormValue("data")
+	accumulated := accumulateData(userInput, 3)
+	db.Query("SELECT * FROM data WHERE value = '" + accumulated + "'")
+}

@@ -1,0 +1,5 @@
+<?php
+$etag = hash('sha256', $body);
+if (password_verify($_POST['password'], $user['hash'])) {
+    session_regenerate_id(true);
+}

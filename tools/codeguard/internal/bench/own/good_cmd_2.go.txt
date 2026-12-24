@@ -1,0 +1,17 @@
+package main
+
+import (
+	"net/http"
+	"os/exec"
+)
+
+var formats = map[string]string{"pdf": "topdf", "png": "topng"}
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	tool, ok := formats[r.FormValue("format")]
+	if !ok {
+		http.Error(w, "формат", 400)
+		return
+	}
+	exec.Command(tool, "in.txt").Run()
+}

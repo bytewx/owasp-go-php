@@ -1,0 +1,13 @@
+package main
+
+import (
+	"net/http"
+	"net/url"
+	"os"
+)
+
+func escapeHandler(r *http.Request) {
+	raw := r.URL.Query().Get("file")
+	restored, _ := url.PathUnescape(url.PathEscape(raw))
+	os.Open(restored)
+}

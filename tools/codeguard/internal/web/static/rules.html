@@ -1,0 +1,10 @@
+{{define "body"}}{{$u := .User}}{{$off := .D.Off}}<h1>Правила OWASP</h1>
+<div class="scroll"><table>
+<thead><tr><th>Класс уязвимости</th><th>CWE</th><th>OWASP Top 10:2025</th><th>ASVS 5.0.0</th><th>Уровень</th><th>Состояние</th></tr></thead>
+<tbody>{{range .D.Rules}}{{$o := index $off .ID}}<tr><td><b>{{.Title}}</b><br><small>{{.Advice}}</small></td><td>{{.CWE}}</td><td>{{.OWASP}}</td><td>{{.ASVS}}</td><td><span class="tag {{sev .Severity}}">{{.Severity}}</span></td>
+<td>{{if $o}}Выключено{{else}}Включено{{end}}{{if can "изменение правил" $u.Role}}<form method="post" action="/rules"><input type="hidden" name="id" value="{{.ID}}"><button class="link" name="on" value="{{if $o}}1{{else}}0{{end}}">{{if $o}}Включить{{else}}Выключить{{end}}</button></form>{{end}}</td></tr>{{end}}</tbody>
+</table></div>
+<h2>База известных уязвимостей</h2>
+<p>Записей: Go — {{.D.Go}}, PHP — {{.D.PHP}}. Получена {{dt .D.Fetched}}. {{if .D.Old}}<b>Ей больше 24 часов.</b> Перед проверкой зависимостей комплекс обновит её сам, для этого нужен интернет.{{end}}</p>
+<p class="muted">Источники: Go Vulnerability Database и FriendsOfPHP/security-advisories.</p>
+{{if can "обновление базы уязвимостей" $u.Role}}<form method="post" action="/update-db"><button class="second">Обновить сейчас</button></form>{{end}}{{end}}

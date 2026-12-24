@@ -1,0 +1,11 @@
+package main
+
+import (
+	"database/sql"
+	"net/http"
+)
+
+func handler(conn *sql.Conn, r *http.Request) {
+	conn.QueryRowContext(r.Context(), "SELECT count(*) FROM users")
+	conn.PrepareContext(r.Context(), "SELECT * FROM users WHERE name = ?")
+}

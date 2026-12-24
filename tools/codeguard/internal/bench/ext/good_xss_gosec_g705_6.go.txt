@@ -1,0 +1,18 @@
+package main
+
+import (
+	"context"
+	"net/http"
+)
+
+type service struct{}
+
+func (s *service) GetData(ctx context.Context, id string) ([]byte, error) {
+	return []byte("safe data"), nil
+}
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	svc := &service{}
+	data, _ := svc.GetData(r.Context(), "static-id")
+	w.Write(data)
+}

@@ -1,0 +1,11 @@
+package main
+
+import (
+	"net/http"
+	"os"
+)
+
+func fetchFromEnv() {
+	target := os.Getenv("TARGET_URL")
+	http.Post(target, "text/plain", nil)
+}

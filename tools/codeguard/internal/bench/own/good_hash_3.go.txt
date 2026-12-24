@@ -1,0 +1,15 @@
+package main
+
+import (
+	"crypto/sha256"
+	"io"
+	"os"
+)
+
+func fileSum(name string) []byte {
+	f, _ := os.Open("dist/app.bin")
+	defer f.Close()
+	h := sha256.New()
+	io.Copy(h, f)
+	return h.Sum(nil)
+}

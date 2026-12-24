@@ -1,0 +1,13 @@
+{{define "rows"}}{{range .}}<tr><td>{{.Name}}</td><td class="num">{{.Found}} из {{.Bad}}</td><td class="num">{{pct .Recall}}</td><td class="num">{{.Falses}} из {{.Good}}</td><td class="num">{{pct .FalseShare}}</td></tr>{{end}}{{end}}
+{{define "body"}}<h1>Полнота и точность</h1>
+<p>Контрольный набор: 200 примеров с известным ответом, 100 уязвимых и 100 безопасных, поровну на Go и PHP. Требования: полнота не ниже 80%, ложных не больше 20% всех срабатываний.</p>
+{{if can "контрольные замеры" .User.Role}}<form method="post" action="/quality"><button>{{if .D}}Измерить заново{{else}}Измерить{{end}}</button></form>{{end}}
+{{with .D}}
+<section class="verdict {{if .Passed}}ok{{else}}bad{{end}}"><h2>Полнота {{pct .Total.Recall}}, ложных срабатываний {{pct .Total.FalseShare}}</h2><p>Замер {{dt .At}}, время анализа {{ms .Duration}}.</p></section>
+<div class="scroll"><table><thead><tr><th>Часть набора</th><th>Найдено</th><th>Полнота</th><th>Ложных на безопасных</th><th>Доля ложных</th></tr></thead><tbody>
+<tr class="group"><th colspan="5">По языкам</th></tr>{{template "rows" .ByLang}}
+<tr class="group"><th colspan="5">По источникам примеров</th></tr>{{template "rows" .BySource}}
+</tbody></table></div>
+<h2>Где анализатор ошибся</h2>
+{{range .Cases}}{{if not .OK}}<details class="finding"><summary><span class="tag {{if .Bad}}bad{{else}}wait{{end}}">{{if .Bad}}пропуск{{else}}ложное{{end}}</span><span class="what">{{.Lang}} · {{(rule .Class).Title}} <code>{{.Name}}</code></span></summary><div class="inside"><pre><code>{{.Code}}</code></pre></div></details>{{end}}{{end}}
+{{end}}{{end}}

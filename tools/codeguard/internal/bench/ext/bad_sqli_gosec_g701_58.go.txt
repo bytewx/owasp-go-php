@@ -1,0 +1,18 @@
+package main
+
+import (
+	"database/sql"
+	"net/http"
+)
+
+func makeQuery() func(*sql.DB) {
+	const id = "123"
+	return func(db *sql.DB) {
+		db.Query("SELECT * FROM users WHERE id = " + id)
+	}
+}
+
+func handler(db *sql.DB, r *http.Request) {
+	q := makeQuery()
+	q(db)
+}

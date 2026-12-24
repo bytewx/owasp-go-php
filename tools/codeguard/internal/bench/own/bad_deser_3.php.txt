@@ -1,0 +1,3 @@
+<?php
+$raw = file_get_contents('php://input');
+$obj = unserialize($raw, ['allowed_classes' => true]);

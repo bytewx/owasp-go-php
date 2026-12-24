@@ -1,0 +1,11 @@
+package main
+
+import (
+	"net/http"
+	"text/template"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	t := template.Must(template.New("p").Parse("<b>{{.}}</b>"))
+	t.Execute(w, r.FormValue("name"))
+}

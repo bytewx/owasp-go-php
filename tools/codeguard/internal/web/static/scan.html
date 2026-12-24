@@ -1,0 +1,24 @@
+{{define "body"}}{{$s := .D.Scan}}{{$u := .User}}{{$last := .D.Last}}
+<p><a href="/">← Все проверки</a></p>
+<section class="verdict {{if $s.Decision.Passed}}ok{{else}}bad{{end}}">
+<h1>{{if $s.Decision.Passed}}Слияние разрешено{{else}}Слияние заблокировано{{end}}</h1>
+{{range $s.Decision.Reasons}}<p>{{.}}</p>{{end}}
+{{if $s.Decision.Passed}}<p>Уязвимостей уровня High и Critical без исключения нет.</p>{{end}}
+</section>
+<p class="facts">Проект <b>{{$s.Project}}</b> · автор {{$s.Author}} · {{dt $s.Time}} · файлов Go: {{$s.Result.GoFiles}}, PHP: {{$s.Result.PHPFiles}} · строк: {{$s.Result.Lines}} · {{ms $s.Result.Duration}} · <a href="/scan/{{$s.ID}}/report.json">отчёт JSON</a></p>
+{{if not $last}}<p class="note">У проекта есть более новая проверка. Решение ниже показано на момент этой проверки.</p>{{end}}
+{{range $s.Result.Errors}}<p class="alert">{{.}}</p>{{end}}
+<h2>Уязвимости{{if .D.Items}}: Critical {{index .D.Count "Critical"}}, High {{index .D.Count "High"}}, Medium {{index .D.Count "Medium"}}{{end}}</h2>
+{{range .D.Items}}<details class="finding">
+<summary><span class="tag {{sev .Severity}}">{{.Severity}}</span><span class="what"><b>{{.Title}}</b> <code>{{.File}}:{{.Line}}</code></span>{{with .State}}<span class="tag plain">{{.}}</span>{{end}}</summary>
+<div class="inside">
+<p class="facts">{{.CWE}} · {{.OWASP}} · ASVS {{.ASVS}}</p>
+<pre><code>{{.Code}}</code></pre>
+<p>{{.Message}}</p>
+{{if .Trace}}<h3>Путь данных</h3><ol class="trace">{{range .Trace}}<li><code>{{.File}}:{{.Line}}</code> {{.Text}}</li>{{end}}</ol>{{end}}
+<h3>Как исправить</h3><p>{{.Rule.Advice}}</p>
+{{if .FixCmd}}<pre><code>{{.FixCmd}}</code></pre>{{else}}<div class="cols tight"><div><h4>Опасно</h4><pre class="badcode"><code>{{.Ex.Bad}}</code></pre></div><div><h4>Безопасно</h4><pre class="goodcode"><code>{{.Ex.Good}}</code></pre></div></div><p class="muted">{{.Ex.Why}}</p>{{end}}
+{{if and .Blocking $last (can "запрос исключения" $u.Role) (not .State)}}<form method="post" action="/exceptions" class="stack ask"><h3>Запросить исключение на 30 дней</h3>
+<input type="hidden" name="scan" value="{{$s.ID}}"><input type="hidden" name="finding" value="{{.ID}}">
+<label>Почему исправить сейчас нельзя <input name="reason" minlength="10" required></label><button class="second">Отправить специалисту по ИБ</button></form>{{end}}
+</div></details>{{else}}<p class="muted">{{if $s.Result.Errors}}Результат неполный: исправьте ошибку выше и запустите проверку ещё раз.{{else}}Уязвимостей не найдено.{{end}}</p>{{end}}{{end}}

@@ -1,0 +1,13 @@
+{
+    "packages": [
+        {
+            "name": "guzzlehttp/guzzle",
+            "version": "6.2.0"
+        },
+        {
+            "name": "twig/twig",
+            "version": "v2.4.0"
+        }
+    ],
+    "packages-dev": []
+}

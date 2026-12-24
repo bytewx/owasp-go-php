@@ -1,0 +1,16 @@
+package main
+
+import (
+	"net/http"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	var target string
+	switch r.FormValue("service") {
+	case "mail":
+		target = "http://mail.local/health"
+	default:
+		target = "http://web.local/health"
+	}
+	http.Get(target)
+}

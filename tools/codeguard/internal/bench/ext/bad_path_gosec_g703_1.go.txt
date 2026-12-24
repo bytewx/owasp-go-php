@@ -1,0 +1,11 @@
+package main
+
+import (
+	"net/http"
+	"os"
+)
+
+func writeHandler(r *http.Request) {
+	filename := r.FormValue("name")
+	os.WriteFile(filename, []byte("data"), 0644)
+}

@@ -1,0 +1,11 @@
+package main
+
+import (
+	"database/sql"
+	"net/http"
+)
+
+func handler(conn *sql.Conn, r *http.Request) {
+	conn.QueryContext(r.Context(), "SELECT * FROM users WHERE name = ?", r.FormValue("name"))
+	conn.ExecContext(r.Context(), "DELETE FROM users WHERE id = ?", r.FormValue("id"))
+}

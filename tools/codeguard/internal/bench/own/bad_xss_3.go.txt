@@ -1,0 +1,13 @@
+package main
+
+import (
+	"html/template"
+	"net/http"
+)
+
+var tmpl = template.Must(template.New("c").Parse("{{.}}"))
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	comment := r.PostFormValue("comment")
+	tmpl.Execute(w, template.HTML(comment))
+}

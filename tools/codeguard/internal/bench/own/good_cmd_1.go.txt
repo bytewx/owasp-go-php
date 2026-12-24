@@ -1,0 +1,16 @@
+package main
+
+import (
+	"net"
+	"net/http"
+	"os/exec"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	ip := r.FormValue("ip")
+	if net.ParseIP(ip) == nil {
+		http.Error(w, "нужен IP", 400)
+		return
+	}
+	exec.Command("ping", "-c", "1", ip).Run()
+}

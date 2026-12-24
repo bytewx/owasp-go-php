@@ -1,0 +1,15 @@
+package main
+
+import (
+	"encoding/gob"
+	"net/http"
+)
+
+type Order struct{ ID int }
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	var o Order
+	if err := gob.NewDecoder(r.Body).Decode(&o); err != nil {
+		http.Error(w, "ошибка", 400)
+	}
+}

@@ -1,0 +1,10 @@
+package main
+
+import (
+	"os/exec"
+)
+
+func safeCommand() {
+	// Safe - no user input
+	exec.Command("ls", "-la").Run()
+}

@@ -1,0 +1,24 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} · Проверка кода Go и PHP</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+{{if .In}}<header>
+  <a class="brand" href="/">Проверка кода Go и PHP</a>
+  <nav>
+    <a href="/" {{if eq .Path "/"}}aria-current="page"{{end}}>Проверки</a>
+    <a href="/exceptions" {{if eq .Path "/exceptions"}}aria-current="page"{{end}}>Исключения</a>
+    <a href="/rules" {{if eq .Path "/rules"}}aria-current="page"{{end}}>Правила OWASP</a>
+    <a href="/quality" {{if eq .Path "/quality"}}aria-current="page"{{end}}>Полнота и точность</a>
+    <a href="/requirements" {{if eq .Path "/requirements"}}aria-current="page"{{end}}>Требования</a>
+    {{if can "управление пользователями" .User.Role}}<a href="/users" {{if eq .Path "/users"}}aria-current="page"{{end}}>Пользователи</a>{{end}}
+  </nav>
+  <form method="post" action="/logout"><span>{{.User.Login}} · {{role .User.Role}}</span><button class="link">Выйти</button></form>
+</header>{{end}}
+<main>{{template "body" .}}</main>
+</body>
+</html>{{end}}

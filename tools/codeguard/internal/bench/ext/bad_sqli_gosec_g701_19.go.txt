@@ -1,0 +1,16 @@
+package main
+
+import (
+	"database/sql"
+	"net/http"
+	"unsafe"
+)
+
+func handler(db *sql.DB, r *http.Request) {
+	input := r.FormValue("data")
+	bytes := []byte(input)
+	ptr := unsafe.Pointer(&bytes[0])
+	_ = ptr
+	query := "INSERT INTO logs VALUES ('" + input + "')"
+	db.Exec(query)
+}

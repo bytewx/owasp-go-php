@@ -1,0 +1,2 @@
+<?php
+$hash = hash('sha256', $salt . $_POST['password']);
